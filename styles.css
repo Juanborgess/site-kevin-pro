@@ -1178,9 +1178,10 @@ input:focus, select:focus, textarea:focus {
 
 .btn-launcher {
     width: 100%;
-    max-width: 420px;
-    padding: 18px 22px;
-    font-size: 0.98rem;
+    max-width: 380px;
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    white-space: nowrap;
 }
 
 .launcher-ext-icon {
