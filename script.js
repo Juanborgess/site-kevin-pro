@@ -404,11 +404,62 @@ _Solicito análise para início do projeto._
         });
     });
 
-    // Revelar Footer e FAQ ao rolar
+    // Revelar Footer, Na Prática e FAQ ao rolar
     if (typeof ScrollReveal !== 'undefined') {
+        ScrollReveal().reveal('.practice-section .section-header', { origin: 'bottom', delay: 150 });
+        ScrollReveal().reveal('.video-showcase-card', { origin: 'bottom', delay: 200 });
+        ScrollReveal().reveal('.practice-highlight', { origin: 'bottom', delay: 250 });
+        ScrollReveal().reveal('.coaching-card', { origin: 'bottom', interval: 150, delay: 300 });
         ScrollReveal().reveal('.about-visual', { origin: 'left', delay: 200 });
         ScrollReveal().reveal('.about-content', { origin: 'right', delay: 400 });
         ScrollReveal().reveal('.accordion-item', { origin: 'bottom', interval: 100, delay: 200 });
+    }
+
+    // --- CONTROLE DO VÍDEO (SEÇÃO NA PRÁTICA) ---
+    const practiceVideo = document.getElementById('practiceVideo');
+    const toggleSoundBtn = document.getElementById('toggleVideoSound');
+
+    if (practiceVideo && toggleSoundBtn) {
+        let userPaused = false;
+
+        toggleSoundBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            practiceVideo.muted = !practiceVideo.muted;
+            const isMuted = practiceVideo.muted;
+            toggleSoundBtn.setAttribute('aria-pressed', String(!isMuted));
+            toggleSoundBtn.innerHTML = isMuted
+                ? '<i class="fas fa-volume-mute"></i>'
+                : '<i class="fas fa-volume-up"></i>';
+
+            if (!isMuted && practiceVideo.paused) {
+                userPaused = false;
+                practiceVideo.play().catch(() => {});
+            }
+        });
+
+        practiceVideo.addEventListener('click', () => {
+            if (practiceVideo.paused) {
+                userPaused = false;
+                practiceVideo.play().catch(() => {});
+            } else {
+                userPaused = true;
+                practiceVideo.pause();
+            }
+        });
+
+        if ('IntersectionObserver' in window) {
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !userPaused) {
+                        practiceVideo.play().catch(() => {});
+                    } else if (!entry.isIntersecting && !practiceVideo.paused) {
+                        practiceVideo.pause();
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            videoObserver.observe(practiceVideo);
+        }
     }
 
     // --- LÓGICA DO CARROSSEL INFINITO ---
