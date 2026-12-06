@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Rola suavemente para o topo do formulário no mobile
         if(window.innerWidth < 768) {
-            document.querySelector('.anamnese-section').scrollIntoView({behavior: 'smooth'});
+            document.querySelector('.anamnese-section')?.scrollIntoView({behavior: 'smooth'});
         }
     }
 

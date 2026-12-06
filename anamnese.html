@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Configuração do Protocolo | KEVINPRO</title>
+    <meta name="description"
+        content="Preencha sua anamnese técnica para receber seu protocolo personalizado de treino e dieta com Kevin Almeida.">
+    <meta name="theme-color" content="#030303">
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="anamnese-page">
+
+    <header class="main-header anamnese-header">
+        <a href="./index.html" class="logo">
+            KEVIN<span>PRO</span>
+        </a>
+        <a href="./index.html" class="btn-nav">
+            <i class="fas fa-arrow-left"></i> Voltar ao Site
+        </a>
+    </header>
+
+    <main class="anamnese-section anamnese-standalone">
+        <div class="glow-bg top-glow"></div>
+        <div class="glow-bg bottom-glow"></div>
+        <div class="grid-lines"></div>
+
+        <div class="container">
+            <div class="form-wrapper glass-panel">
+
+                <div class="form-header">
+                    <span class="system-status"><span class="blink">●</span> SISTEMA ONLINE</span>
+                    <h2>Configuração <span class="text-gradient">do Protocolo</span></h2>
+                    <p>Preencha os dados abaixo com precisão. Isso é a base da nossa engenharia.</p>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <div class="steps-indicator">
+                        <span class="step active">01. Geral</span>
+                        <span class="step">02. Dieta</span>
+                        <span class="step">03. Saúde</span>
+                        <span class="step">04. Treino</span>
+                        <span class="step">05. Fim</span>
+                    </div>
+                </div>
+
+                <form id="techForm">
+
+                    <div class="form-step active" id="step1">
+                        <h3 class="step-title"><i class="fas fa-id-card"></i> Dados Pessoais</h3>
+
+                        <div class="input-group">
+                            <label>Nome Completo</label>
+                            <div class="input-box">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="nome" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>Data de Nascimento</label>
+                                <div class="input-box">
+                                    <i class="fas fa-calendar"></i>
+                                    <input type="date" id="dataNascimento" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Sexo</label>
+                                <select id="sexo" class="tech-select" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Feminino">Feminino</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Cidade/Estado</label>
+                            <div class="input-box">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="cidade" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>WhatsApp</label>
+                                <div class="input-box">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Profissão</label>
+                                <div class="input-box">
+                                    <i class="fas fa-briefcase"></i>
+                                    <input type="text" id="profissao" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="sub-title">Medidas Iniciais</h4>
+                        <div class="grid-3-col">
+                            <div class="input-group">
+                                <label>Peso (kg)</label>
+                                <div class="input-box"><input type="number" id="peso" step="0.1" required></div>
+                            </div>
+                            <div class="input-group">
+                                <label>Altura (cm)</label>
+                                <div class="input-box"><input type="number" id="altura" required></div>
+                            </div>
+                            <div class="input-group">
+                                <label>Água (ml/dia)</label>
+                                <div class="input-box"><input type="number" id="agua" required></div>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons right">
+                            <button type="button" class="btn-primary next-step">Avançar <i
+                                    class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step2">
+                        <h3 class="step-title"><i class="fas fa-utensils"></i> Rotina Alimentar</h3>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>Horário que acorda</label>
+                                <div class="input-box"><input type="time" id="horarioAcorda" required></div>
+                            </div>
+                            <div class="input-group">
+                                <label>Horário que dorme</label>
+                                <div class="input-box"><input type="time" id="horarioDorme" required></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Restrições Alimentares / Alergias</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="restricoes" placeholder="Ex: Intolerância a lactose..."
+                                    required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Alimentos que NÃO gosta</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="alimentosEvitar" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Fontes Favoritas (Carb/Prot/Gord)</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="fontesFavoritas" placeholder="Ex: Arroz, Frango, Azeite..."
+                                    required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>Refeições/dia</label>
+                                <div class="input-box"><input type="number" id="refeicoesAtual" required></div>
+                            </div>
+                            <div class="input-group">
+                                <label>Fome pela manhã</label>
+                                <select id="fomeManha" class="tech-select" required>
+                                    <option value="Muita">Muita</option>
+                                    <option value="Pouca">Pouca</option>
+                                    <option value="Nenhuma">Nenhuma</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Intestino Regulado?</label>
+                            <select id="intestino" class="tech-select" required>
+                                <option value="Sim">Sim</option>
+                                <option value="Não">Não</option>
+                                <option value="Parcialmente">Parcialmente</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Descreva sua alimentação atual (Horários)</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="alimentacaoAtual" placeholder="7h Café, 12h Almoço..."
+                                    required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn-ghost prev-step">Voltar</button>
+                            <button type="button" class="btn-primary next-step">Avançar <i
+                                    class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step3">
+                        <h3 class="step-title"><i class="fas fa-heartbeat"></i> Triagem de Saúde</h3>
+
+                        <div class="input-group">
+                            <label>Sente algo frequente?</label>
+                            <div class="checkbox-grid">
+                                <label class="check-card"><input type="checkbox" name="sintomas" value="Tontura">
+                                    Tontura</label>
+                                <label class="check-card"><input type="checkbox" name="sintomas" value="Falta de ar">
+                                    Falta de Ar</label>
+                                <label class="check-card"><input type="checkbox" name="sintomas" value="Taquicardia">
+                                    Taquicardia</label>
+                                <label class="check-card"><input type="checkbox" name="sintomas" value="Dor no Peito">
+                                    Dor no Peito</label>
+                            </div>
+                        </div>
+
+                        <div class="health-questions">
+                            <div class="question-row">
+                                <span>Problema Cardíaco?</span>
+                                <div class="toggle-group">
+                                    <label><input type="radio" name="cardiaco" value="Não" checked> Não</label>
+                                    <label><input type="radio" name="cardiaco" value="Sim"
+                                            data-target="detalheCardiaco"> Sim</label>
+                                </div>
+                            </div>
+                            <div id="detalheCardiaco" class="hidden-input">
+                                <input type="text" id="obsCardiaco" placeholder="Qual problema?">
+                            </div>
+
+                            <div class="question-row">
+                                <span>Histórico Familiar Cardíaco?</span>
+                                <div class="toggle-group">
+                                    <label><input type="radio" name="famCardiaco" value="Não" checked> Não</label>
+                                    <label><input type="radio" name="famCardiaco" value="Sim"
+                                            data-target="detalheFamCard"> Sim</label>
+                                </div>
+                            </div>
+                            <div id="detalheFamCard" class="hidden-input">
+                                <input type="text" id="obsFamCardiaco" placeholder="Quem e o quê?">
+                            </div>
+
+                            <div class="question-row">
+                                <span>Lesões/Dores Articulares?</span>
+                                <div class="toggle-group">
+                                    <label><input type="radio" name="lesao" value="Não" checked> Não</label>
+                                    <label><input type="radio" name="lesao" value="Sim" data-target="detalheLesao">
+                                        Sim</label>
+                                </div>
+                            </div>
+                            <div id="detalheLesao" class="hidden-input">
+                                <input type="text" id="obsLesao" placeholder="Onde e qual dor?">
+                            </div>
+
+                            <div class="question-row">
+                                <span>Usa Medicamentos?</span>
+                                <div class="toggle-group">
+                                    <label><input type="radio" name="remedio" value="Não" checked> Não</label>
+                                    <label><input type="radio" name="remedio" value="Sim" data-target="detalheRemedio">
+                                        Sim</label>
+                                </div>
+                            </div>
+                            <div id="detalheRemedio" class="hidden-input">
+                                <input type="text" id="obsRemedio" placeholder="Quais?">
+                            </div>
+
+                            <div class="question-row">
+                                <span>Fumante?</span>
+                                <div class="toggle-group">
+                                    <label><input type="radio" name="fumante" value="Não" checked> Não</label>
+                                    <label><input type="radio" name="fumante" value="Sim"> Sim</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn-ghost prev-step">Voltar</button>
+                            <button type="button" class="btn-primary next-step">Avançar <i
+                                    class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step4">
+                        <h3 class="step-title"><i class="fas fa-dumbbell"></i> Histórico de Treino</h3>
+
+                        <div class="input-group">
+                            <label>Tempo de treino (Experiência)</label>
+                            <div class="input-box"><input type="text" id="tempoTreino" placeholder="Ex: 6 meses"
+                                    required></div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Disponibilidade (Dias/Horários)</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="diasTreino" placeholder="Ex: Seg a Sex, 18h" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>Faz Cardio?</label>
+                                <input type="text" id="cardio" placeholder="Freq. e Duração" class="simple-input"
+                                    required>
+                            </div>
+                            <div class="input-group">
+                                <label>Dieta Atual</label>
+                                <select id="dietaStatus" class="tech-select">
+                                    <option value="Não faz">Não faço</option>
+                                    <option value="Faz">Faço rigorosamente</option>
+                                    <option value="Parcial">Tento fazer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h4 class="sub-title">Foco do Shape</h4>
+                        <div class="input-group">
+                            <label>Foco Membros Inferiores</label>
+                            <input type="text" id="focoInferior" placeholder="Ex: Glúteos" class="simple-input"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label>Foco Membros Superiores</label>
+                            <input type="text" id="focoSuperior" placeholder="Ex: Ombros" class="simple-input" required>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn-ghost prev-step">Voltar</button>
+                            <button type="button" class="btn-primary next-step">Avançar <i
+                                    class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step5">
+                        <h3 class="step-title"><i class="fas fa-flag-checkered"></i> Objetivo Final</h3>
+
+                        <div class="input-group">
+                            <label>Objetivo Principal</label>
+                            <div class="radio-grid">
+                                <label class="radio-card">
+                                    <input type="radio" name="objetivoPrincipal" value="Hipertrofia" checked>
+                                    <span class="card-content"><i class="fas fa-dumbbell"></i> Hipertrofia</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="objetivoPrincipal" value="Emagrecimento">
+                                    <span class="card-content"><i class="fas fa-burn"></i> Emagrecimento</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="objetivoPrincipal" value="Condicionamento">
+                                    <span class="card-content"><i class="fas fa-running"></i> Condicionamento</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="input-group">
+                                <label>Suplementação?</label>
+                                <input type="text" id="suplementos" placeholder="Quais usa?" class="simple-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Aeróbio em Jejum?</label>
+                                <select id="aej" class="tech-select">
+                                    <option value="Sim">Posso fazer</option>
+                                    <option value="Não">Sem disponibilidade</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Contato de Emergência (Nome/Tel)</label>
+                            <div class="input-box">
+                                <i class="fas fa-phone-alt"></i>
+                                <input type="text" id="emergencia" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Observações Finais</label>
+                            <div class="input-box textarea-box">
+                                <textarea id="comentarios" placeholder="Algo mais que devo saber?"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn-ghost prev-step">Voltar</button>
+                            <button type="submit" class="btn-primary btn-submit">
+                                <i class="fab fa-whatsapp"></i> Finalizar e Enviar Protocolo
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <p class="anamnese-security-note">
+                    <i class="fas fa-lock"></i> Seus dados são enviados diretamente para o WhatsApp do treinador Kevin Almeida.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js?v=1.3"></script>
+</body>
+
+</html>
