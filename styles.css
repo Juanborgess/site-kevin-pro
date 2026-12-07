@@ -687,14 +687,103 @@ a {
     overflow: hidden; /* Garante que nada vaze */
 }
 
+.results-section .section-header,
+.results-cta {
+    padding: 0 20px;
+}
+
+/* Destaques Principais (Artes 4:5 / 1:1 com marca) */
+.results-featured {
+    display: flex;
+    gap: 14px;
+    padding: 0 20px 10px;
+    margin: 0 auto 28px;
+    max-width: 860px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.results-featured::-webkit-scrollbar {
+    display: none;
+}
+
+.featured-card {
+    position: relative;
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55),
+                0 0 24px rgba(0, 240, 255, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-neon);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65),
+                0 0 32px rgba(0, 240, 255, 0.18);
+}
+
+.featured-card img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background: #000;
+    display: block;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 30px;
+    background: rgba(3, 3, 3, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--primary-neon);
+}
+
+@media (min-width: 768px) {
+    .results-featured {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        overflow-x: visible;
+        margin-bottom: 40px;
+    }
+    .featured-card {
+        flex: unset;
+    }
+}
+
 /* O Container Principal */
 .scroller {
     max-width: 100%; 
     /* Cria uma máscara de desvanecimento nas bordas (Efeito Sênior) */
-    -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
-    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+    -webkit-mask: linear-gradient(90deg, transparent, white 15%, white 85%, transparent);
+    mask: linear-gradient(90deg, transparent, white 15%, white 85%, transparent);
     padding: 20px 0;
     margin-bottom: 40px;
+}
+
+.scroller:hover .scroller__inner {
+    animation-play-state: paused;
 }
 
 /* A Pista que corre */
@@ -705,20 +794,20 @@ a {
     gap: 20px;
     width: max-content; /* Largura baseada no conteúdo */
     /* A animação mágica */
-    animation: scroll 40s linear infinite; 
+    animation: scroll 42s linear infinite; 
 }
 
 /* O Card da Imagem */
 .img-card {
     width: 280px;      /* Largura fixa para padronizar */
-    height: 400px;     /* Altura fixa */
+    height: 380px;     /* Altura fixa */
     flex-shrink: 0;    /* Impede de encolher */
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border-glass);
     position: relative;
-    background: var(--bg-deep);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: #000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     transition: 0.3s;
 }
 
@@ -733,12 +822,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover; /* Garante que a foto preencha tudo sem distorcer */
-    filter: grayscale(20%); /* Um leve filtro para ficar chique */
-    transition: 0.5s;
-}
-
-.img-card:hover img {
-    filter: grayscale(0%);
+    transition: 0.4s;
 }
 
 /* A Animação Infinita */

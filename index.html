@@ -26,17 +26,22 @@
 
     <meta name="theme-color" content="#030303">
     <link rel="canonical" href="https://kevinpro.com.br/">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="icon" type="image/png" href="./img/favicon.png">
-    <link rel="stylesheet" href="styles.css?v=2.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <link rel="stylesheet" href="styles.css?v=2.2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </noscript>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Kevin Almeida Consultoria",
-      "image": "https://kevinpro.com.br/img/foto-kevin.jpg",
+      "image": "https://kevinpro.com.br/img/foto-kevin.webp",
       "description": "Consultoria esportiva especializada em engenharia corporal, hipertrofia e emagrecimento.",
       "priceRange": "$$$",
       "address": {
@@ -102,12 +107,10 @@
 
                 <div class="social-proof-mini">
                     <div class="avatars">
-                        <img src="./img/depoimento-1.png" alt="Antes e depois evolução hipertrofia muscular masculino"
-                            loading="lazy">
-                        <img src="./img/depoimento-2.png" alt="Antes e depois evolução hipertrofia muscular masculino"
-                            loading="lazy">
-                        <img src="./img/depoimento-3.png" alt="Antes e depois evolução hipertrofia muscular masculino"
-                            loading="lazy">
+                        <img src="./img/depoimento-1.webp" alt="Antes e depois evolução física"
+                            loading="lazy" decoding="async">
+                        <img src="./img/depoimento-2.webp" alt="Antes e depois evolução física"
+                            loading="lazy" decoding="async">
                     </div>
                     <span>Vários alunos transformados</span>
                 </div>
@@ -115,7 +118,8 @@
 
             <div class="hero-visual">
                 <div class="card-3d-wrapper">
-                    <img src="./img/foto-kevin.jpg" alt="Treinador Kevin Almeida" class="hero-img">
+                    <img src="./img/foto-kevin.webp" alt="Treinador Kevin Almeida" class="hero-img"
+                        fetchpriority="high" decoding="async">
                     <div class="gradient-overlay"></div>
 
                     <div class="floating-badge badge-top-right">
@@ -208,7 +212,7 @@
                 <div class="video-showcase-card">
                     <div class="video-frame">
                         <video id="practiceVideo" class="practice-video" autoplay muted loop playsinline preload="metadata"
-                            poster="./img/foto-profissional-kevin2.png">
+                            poster="./img/foto-profissional-kevin2.webp">
                             <source src="./img/video-profissional.mp4" type="video/mp4">
                         </video>
                         <div class="video-gradient-overlay"></div>
@@ -236,9 +240,9 @@
 
                     <div class="coaching-cards">
                         <article class="coaching-card">
-                            <img src="./img/imagem-kevin-instruindo.png"
+                            <img src="./img/imagem-kevin-instruindo.webp"
                                 alt="Kevin Almeida corrigindo postura e alinhamento no afundo com halter"
-                                class="coaching-img" loading="lazy">
+                                class="coaching-img" loading="lazy" decoding="async">
                             <div class="coaching-overlay">
                                 <span class="coaching-tag">Biomecânica</span>
                                 <h4>Ajuste de Postura</h4>
@@ -247,9 +251,9 @@
                         </article>
 
                         <article class="coaching-card">
-                            <img src="./img/kevin-instruindo-supino.png"
+                            <img src="./img/kevin-instruindo-supino.webp"
                                 alt="Kevin Almeida supervisionando execução e carga no supino reto"
-                                class="coaching-img" loading="lazy">
+                                class="coaching-img" loading="lazy" decoding="async">
                             <div class="coaching-overlay">
                                 <span class="coaching-tag">Performance</span>
                                 <h4>Segurança & Carga</h4>
@@ -273,17 +277,28 @@
                 </p>
             </div>
 
+            <div class="results-featured" aria-label="Transformações em destaque">
+                <article class="featured-card">
+                    <span class="featured-badge"><i class="fas fa-bolt"></i> Destaque</span>
+                    <img src="./img/depoimento-1.webp" alt="Transformação Antes e Depois - Kevin Almeida" loading="lazy" decoding="async">
+                </article>
+                <article class="featured-card">
+                    <span class="featured-badge"><i class="fas fa-bolt"></i> Destaque</span>
+                    <img src="./img/depoimento-4.webp" alt="Transformação Antes e Depois - Kevin Almeida" loading="lazy" decoding="async">
+                </article>
+            </div>
+
             <div class="scroller" data-direction="left" data-speed="slow">
                 <div class="scroller__inner">
-                    <div class="img-card"><img src="./img/depoimento-1.png" alt="Resultado 1"></div>
-                    <div class="img-card"><img src="./img/depoimento-2.png" alt="Resultado 2"></div>
-                    <div class="img-card"><img src="./img/depoimento-3.png" alt="Resultado 3"></div>
-                    <div class="img-card"><img src="./img/depoimento-4.png" alt="Resultado 4"></div>
-                    <div class="img-card"><img src="./img/depoimento-5.png" alt="Resultado 5"></div>
-                    <div class="img-card"><img src="./img/depoimento-6.png" alt="Resultado 6"></div>
-                    <div class="img-card"><img src="./img/depoimento-7.png" alt="Resultado 7"></div>
-                    <div class="img-card"><img src="./img/depoimento-8.png" alt="Resultado 8"></div>
-
+                    <div class="img-card"><img src="./img/depoimento-2.webp" alt="Resultado Antes e Depois 1" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-3.webp" alt="Resultado Antes e Depois 2" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-5.webp" alt="Resultado Antes e Depois 3" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-6.webp" alt="Resultado Antes e Depois 4" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-7.webp" alt="Resultado Antes e Depois 5" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-8.webp" alt="Resultado Antes e Depois 6" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-9.webp" alt="Resultado Antes e Depois 7" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-10.webp" alt="Resultado Antes e Depois 8" loading="lazy" decoding="async"></div>
+                    <div class="img-card"><img src="./img/depoimento-12.webp" alt="Resultado Antes e Depois 9" loading="lazy" decoding="async"></div>
                 </div>
             </div>
 
@@ -367,8 +382,8 @@
             <div class="about-visual">
                 <div class="profile-card">
                     <div class="profile-img">
-                        <img src="./img/foto-profissional-kevin2.png" alt="Kevin Almeida Head Coach KEVIN TEAM" class="about-image"
-                            loading="lazy">
+                        <img src="./img/foto-profissional-kevin2.webp" alt="Kevin Almeida Head Coach KEVIN TEAM" class="about-image"
+                            loading="lazy" decoding="async">
                     </div>
                     <div class="profile-stats">
                         <div class="stat">
@@ -543,8 +558,8 @@
         </div>
     </footer>
 
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="script.js?v=2.0"></script>
+    <script src="https://unpkg.com/scrollreveal" defer></script>
+    <script src="script.js?v=2.2" defer></script>
 </body>
 
 </html>
