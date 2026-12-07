@@ -32,13 +32,14 @@ html {
     -webkit-font-smoothing: antialiased; 
     -moz-osx-font-smoothing: grayscale;
     touch-action: manipulation;
+    overflow-x: clip;
 }
 
 body {
     background-color: var(--bg-deep);
     color: var(--text-main);
     font-family: var(--font-stack);
-    overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+    overflow-x: clip; /* Evita rolagem horizontal e zoom lateral no mobile */
     line-height: 1.5;
 }
 
@@ -286,68 +287,68 @@ a {
     position: relative;
     max-width: 350px;
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 .hero-img {
+    grid-column: 1 / -1;
     width: 100%;
     border-radius: 20px;
     /* Recorte suave na parte de baixo */
-    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
     filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.1));
 }
 
-/* Badges Flutuantes */
+/* Badges (Mobile: abaixo da foto sem tampar o rosto) */
 .floating-badge {
-    position: absolute;
+    position: static;
     background: rgba(15, 15, 15, 0.9);
     backdrop-filter: blur(8px);
-    padding: 10px 15px;
+    padding: 10px 10px;
     border-radius: 12px;
     border: 1px solid var(--border-glass);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     z-index: 2;
-    max-width: 220px;
+    width: 100%;
 }
 
 .badge-icon {
-    width: 36px; height: 36px;
+    width: 32px; height: 32px;
+    flex-shrink: 0;
     background: rgba(0, 240, 255, 0.1);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--primary-neon);
+    font-size: 0.85rem;
 }
 
 .badge-info {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .badge-info strong {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
     color: var(--text-main);
 }
 
 .badge-info span {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: var(--text-muted);
 }
 
-/* Animações e Posições dos Badges */
 .badge-top-right {
-    top: 30px; right: -20px;
-    animation: float 6s ease-in-out infinite;
     border-left: 2px solid var(--primary-neon);
-}
-
-.badge-bottom-left {
-    bottom: 60px; left: -20px;
-    animation: float 5s ease-in-out infinite 1s;
 }
 
 /* =========================================
@@ -377,7 +378,8 @@ a {
 }
 
 .section-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
+    line-height: 1.2;
     font-weight: 800;
     margin-bottom: 20px;
 }
@@ -478,6 +480,7 @@ a {
     padding: 70px 20px;
     background: linear-gradient(180deg, var(--bg-deep) 0%, #07090a 100%);
     z-index: 2;
+    overflow: hidden;
 }
 
 .practice-bento {
@@ -759,6 +762,17 @@ a {
     color: var(--primary-neon);
 }
 
+.swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--primary-neon);
+    opacity: 0.85;
+    margin: 0 auto 16px;
+}
+
 @media (min-width: 768px) {
     .results-featured {
         display: grid;
@@ -769,6 +783,9 @@ a {
     }
     .featured-card {
         flex: unset;
+    }
+    .swipe-hint {
+        display: none;
     }
 }
 
@@ -793,6 +810,7 @@ a {
     flex-wrap: nowrap; /* Impede que quebre linha */
     gap: 20px;
     width: max-content; /* Largura baseada no conteúdo */
+    will-change: transform;
     /* A animação mágica */
     animation: scroll 42s linear infinite; 
 }
@@ -844,6 +862,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     z-index: 2;
 }
 
@@ -1817,12 +1836,42 @@ input:focus, select:focus, textarea:focus {
 
     /* Efeito 3D Desktop */
     .card-3d-wrapper {
+        display: block;
         max-width: 450px;
         transform: perspective(1000px) rotateY(-5deg);
         transition: transform 0.5s ease;
     }
     .card-3d-wrapper:hover {
         transform: perspective(1000px) rotateY(0deg);
+    }
+    .floating-badge {
+        position: absolute;
+        width: auto;
+        max-width: 220px;
+        padding: 10px 15px;
+        gap: 12px;
+    }
+    .badge-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    .badge-info strong {
+        font-size: 0.85rem;
+    }
+    .badge-info span {
+        font-size: 0.7rem;
+    }
+    .badge-top-right {
+        top: auto;
+        bottom: 140px;
+        right: -15px;
+        animation: float 6s ease-in-out infinite;
+    }
+    .badge-bottom-left {
+        bottom: 40px;
+        left: -15px;
+        animation: float 5s ease-in-out infinite 1s;
     }
 
     /* Método Grid */
